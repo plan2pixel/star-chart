@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1230" />
+    <title>Star Chart</title>
+    <meta name="description" content="Solve the number clues to draw a constellation that comes to life. 30 star picture puzzles." />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div id="app">
+      <!-- Game -->
+      <section id="game" class="screen" hidden>
+        <header class="topbar">
+          <button type="button" class="icon" id="btn-map" aria-label="Sky map">☰</button>
+          <div class="title-wrap"><p id="g-sub" class="sub"></p><p id="g-time" class="time">0:00</p></div>
+          <div class="right">
+            <button type="button" class="icon" id="btn-mute" aria-label="Mute">🔊</button>
+            <button type="button" class="icon" id="btn-pause" aria-label="Pause">❚❚</button>
+          </div>
+        </header>
+        <div id="board-wrap"><div id="board" role="grid" aria-label="Star chart"></div></div>
+        <footer class="tools">
+          <div class="mode" role="group" aria-label="Tap mode">
+            <button type="button" id="mode-star" aria-pressed="true">★ Star</button>
+            <button type="button" id="mode-gap" aria-pressed="false">✕ Gap</button>
+          </div>
+          <button type="button" class="tool" id="btn-undo">↶ Undo</button>
+          <button type="button" class="tool" id="btn-hint">✦ Hint</button>
+        </footer>
+      </section>
+
+      <!-- Start -->
+      <section id="start" class="overlay">
+        <div class="card">
+          <p class="eyebrow">A sky full of puzzles</p>
+          <h1>Star Chart</h1>
+          <p class="lede">The numbers tell you how many stars sit together in each row and column. Light the right stars and a constellation comes to life.</p>
+          <button type="button" class="btn gold" id="btn-play">Start</button>
+          <div class="row">
+            <button type="button" class="btn" id="btn-open-map">Sky map</button>
+            <button type="button" class="btn" id="btn-how">How to play</button>
+          </div>
+          <p class="small" id="progress-line"></p>
+        </div>
+      </section>
+
+      <!-- How to play -->
+      <section id="how" class="overlay" hidden>
+        <div class="card left">
+          <h2>How to play</h2>
+          <ol class="how-list">
+            <li><b>Read the clues.</b> "3 1" means a run of 3 stars, then at least one gap, then 1 star, in that order.</li>
+            <li><b>Tap to light a star.</b> Drag along a row or column to light lots at once.</li>
+            <li><b>Mark gaps.</b> Switch to ✕ Gap (or right-click) to mark squares you know are empty sky. It helps you think.</li>
+            <li><b>Start with the big numbers.</b> A 10 fills the whole row. An 8 in a row of 10 must cover the middle 6.</li>
+            <li><b>Stuck?</b> A Hint lights one correct square and fixes a mistake first if you've made one.</li>
+          </ol>
+          <p class="small">Gold squares are guide stars. They're already right, so build from them.</p>
+          <button type="button" class="btn gold" data-close="how">Got it</button>
+        </div>
+      </section>
+
+      <!-- Pause -->
+      <section id="pause" class="overlay" hidden>
+        <div class="card">
+          <h2>Paused</h2>
+          <p class="lede" id="pause-info"></p>
+          <button type="button" class="btn gold" id="btn-resume">Resume</button>
+          <div class="row">
+            <button type="button" class="btn" id="btn-restart">Restart chart</button>
+            <button type="button" class="btn" id="btn-pause-map">Sky map</button>
+          </div>
+          <button type="button" class="btn ghost" id="btn-pause-how">How to play</button>
+        </div>
+      </section>
+
+      <!-- Win -->
+      <section id="win" class="overlay soft" hidden>
+        <div class="card">
+          <p class="eyebrow">Constellation found</p>
+          <h2 id="w-name"></h2>
+          <div id="w-pic" class="pic" aria-hidden="true"></div>
+          <p class="legend" id="w-legend"></p>
+          <div class="rating" id="w-stars" aria-label="Rating"></div>
+          <div class="stats">
+            <div><b id="w-time"></b><span>time</span></div>
+            <div><b id="w-hints"></b><span>hints</span></div>
+            <div><b id="w-best"></b><span>best</span></div>
+          </div>
+          <button type="button" class="btn gold" id="btn-next">Next chart</button>
+          <div class="row">
+            <button type="button" class="btn" id="btn-again">Play again</button>
+            <button type="button" class="btn" id="btn-win-map">Sky map</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sky map -->
+      <section id="map" class="overlay scroll" hidden>
+        <div class="map-inner">
+          <header class="map-head">
+            <h2>Sky map</h2>
+            <button type="button" class="btn small" data-close="map" id="btn-map-close">Close</button>
+          </header>
+          <p class="small" id="map-count"></p>
+          <h3>Learn the ropes · 5×5</h3>
+          <div class="grid-cards" id="map-starters"></div>
+          <h3>The night sky · 10×10</h3>
+          <div class="grid-cards" id="map-charts"></div>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
